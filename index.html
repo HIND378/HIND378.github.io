@@ -1,640 +1,447 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hind Rhdidir — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --beige:    #F5EFEB;
-      --pale:     #FFE1E6;
-      --azalea:   #F7C9D4;
-      --sky:      #C8D9E6;
-      --navy:     #2F4156;
-      --navy-mid: #3D5468;
-      --navy-lt:  #6B8FA5;
-      --white:    #FFFFFF;
-      --serif:    'Playfair Display', Georgia, serif;
-      --sans:     'DM Sans', system-ui, sans-serif;
-      --mono:     'Fira Code', monospace;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--beige); color: var(--navy); font-family: var(--sans); overflow-x: hidden; }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--beige); }
-    ::-webkit-scrollbar-thumb { background: var(--azalea); border-radius: 10px; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 3.5rem;
-      background: rgba(245,239,235,0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(200,217,230,0.35);
-      transition: box-shadow .3s;
-    }
-    nav.scrolled { box-shadow: 0 2px 24px rgba(47,65,86,.09); }
-    .nav-brand { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--navy); text-decoration: none; }
-    .nav-brand em { font-style: italic; color: var(--navy-lt); }
-    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
-    .nav-links a { font-size: .8rem; font-weight: 500; color: var(--navy-mid); text-decoration: none; letter-spacing: .05em; text-transform: uppercase; transition: color .2s; }
-    .nav-links a:hover { color: var(--navy); }
-    .nav-cta { font-size: .78rem; font-weight: 600; padding: .48rem 1.3rem; background: var(--navy); color: #fff; border-radius: 30px; text-decoration: none; transition: background .2s, transform .2s; }
-    .nav-cta:hover { background: var(--navy-mid); transform: translateY(-1px); }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh; display: flex; align-items: center;
-      padding: 7.5rem 3.5rem 4rem; position: relative; overflow: hidden;
-    }
-    .blob-1 {
-      position: absolute; width: 520px; height: 520px; border-radius: 50%;
-      background: var(--sky); opacity: .38; top: -140px; right: -60px; filter: blur(3px);
-    }
-    .blob-2 {
-      position: absolute; width: 260px; height: 260px; border-radius: 50%;
-      background: var(--azalea); opacity: .5; bottom: 80px; right: 340px; filter: blur(2px);
-    }
-    .blob-3 {
-      position: absolute; width: 180px; height: 180px; border-radius: 50%;
-      background: var(--pale); opacity: .6; bottom: -40px; left: 200px;
-    }
-    .hero-inner {
-      position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr;
-      gap: 4rem; max-width: 1100px; margin: 0 auto; width: 100%; align-items: center;
-    }
-    .hero-eyebrow {
-      font-family: var(--mono); font-size: .72rem; color: var(--navy-lt); letter-spacing: .14em;
-      text-transform: uppercase; margin-bottom: .9rem;
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .hero-eyebrow::before { content:''; width:22px; height:1.5px; background: var(--azalea); border-radius:2px; }
-    .hero-name { font-family: var(--serif); font-size: clamp(3rem,6vw,5rem); font-weight: 700; line-height: 1.05; margin-bottom: .5rem; }
-    .hero-name em { font-style: italic; color: var(--navy-lt); }
-    .hero-role-wrap { height: 1.8rem; overflow: hidden; margin-bottom: 1.4rem; }
-    .hero-role { font-size: 1rem; font-weight: 500; color: var(--navy-mid); }
-    .hero-bio { font-size: .95rem; line-height: 1.82; color: var(--navy-lt); max-width: 430px; margin-bottom: 2.2rem; }
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn-p { padding: .72rem 1.8rem; background: var(--navy); color: #fff; border-radius: 30px; font-weight: 600; font-size: .88rem; text-decoration: none; transition: transform .2s, background .2s; display: inline-block; }
-    .btn-p:hover { transform: translateY(-2px); background: var(--navy-mid); }
-    .btn-o { padding: .72rem 1.8rem; background: transparent; color: var(--navy); border: 1.5px solid var(--sky); border-radius: 30px; font-weight: 500; font-size: .88rem; text-decoration: none; transition: transform .2s, border-color .2s, background .2s; display: inline-block; }
-    .btn-o:hover { border-color: var(--azalea); background: var(--pale); transform: translateY(-2px); }
-
-    /* ── ORBIT VISUAL ── */
-    .hero-visual { display: flex; align-items: center; justify-content: center; height: 420px; position: relative; }
-    .o-center { width: 112px; height: 112px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; position: absolute; z-index: 2; box-shadow: 0 8px 36px rgba(47,65,86,.28); }
-    .o-initials { font-family: var(--serif); font-size: 2.1rem; font-weight: 700; color: #fff; font-style: italic; }
-    .o-ring { position: absolute; border-radius: 50%; border: 1.5px dashed rgba(47,65,86,.1); }
-    .or1 { width: 210px; height: 210px; animation: spin 20s linear infinite; }
-    .or2 { width: 310px; height: 310px; animation: spin 30s linear infinite reverse; }
-    .or3 { width: 390px; height: 390px; animation: spin 42s linear infinite; }
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .o-badge {
-      position: absolute; font-family: var(--mono); font-size: .68rem; font-weight: 600;
-      padding: .28rem .75rem; border-radius: 20px; white-space: nowrap;
-      box-shadow: 0 2px 12px rgba(0,0,0,.08);
-      animation: bfloat 4s ease-in-out infinite;
-    }
-    .ob1 { background: var(--sky); color: var(--navy); top: 14%; left: 54%; animation-delay: 0s; }
-    .ob2 { background: var(--azalea); color: var(--navy); top: 54%; left: 82%; animation-delay: .8s; }
-    .ob3 { background: var(--pale); color: var(--navy); top: 80%; left: 44%; animation-delay: 1.6s; }
-    .ob4 { background: var(--sky); color: var(--navy); top: 56%; left: 4%; animation-delay: 2.4s; }
-    .ob5 { background: var(--azalea); color: var(--navy); top: 18%; left: 18%; animation-delay: 3.2s; }
-    .ob6 { background: var(--beige); color: var(--navy); border: 1px solid var(--sky); top: 6%; left: 52%; animation-delay: 1.2s; }
-    @keyframes bfloat { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-7px) } }
-
-    /* ── SKILLS ── */
-    #skills {
-      background: var(--sky); padding: 3.5rem 3.5rem;
-    }
-    .sk-inner { max-width: 1100px; margin: 0 auto; }
-    .sk-eyebrow { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--navy-mid); margin-bottom: 1.4rem; }
-    .sk-groups { display: flex; flex-wrap: wrap; gap: 2.2rem; }
-    .sk-group-label { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-mid); margin-bottom: .55rem; }
-    .sk-pills { display: flex; flex-wrap: wrap; gap: .38rem; }
-    .sk-pill { font-family: var(--mono); font-size: .7rem; padding: .26rem .7rem; background: #fff; color: var(--navy); border-radius: 20px; border: 1px solid rgba(47,65,86,.1); transition: background .2s, transform .15s; cursor: default; }
-    .sk-pill:hover { background: var(--azalea); transform: translateY(-1px); }
-
-    /* ── PROJECTS ── */
-    #projects { background: var(--white); padding: 6rem 3.5rem; }
-    .proj-wrap { max-width: 1100px; margin: 0 auto; }
-    .sec-eyebrow { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--navy-lt); margin-bottom: .45rem; }
-    .sec-title { font-family: var(--serif); font-size: clamp(1.9rem,3vw,2.6rem); font-weight: 700; color: var(--navy); margin-bottom: .45rem; }
-    .sec-title em { font-style: italic; color: var(--navy-lt); }
-    .sec-rule { width: 38px; height: 3px; background: var(--azalea); border-radius: 2px; margin-bottom: 2.8rem; }
-
-    .filter-bar { display: flex; gap: .55rem; flex-wrap: wrap; margin-bottom: 2.4rem; }
-    .fbtn { font-family: var(--sans); font-size: .78rem; font-weight: 500; padding: .42rem 1.1rem; border-radius: 20px; border: 1.5px solid rgba(47,65,86,.18); background: transparent; color: var(--navy-mid); cursor: pointer; transition: all .2s; }
-    .fbtn:hover, .fbtn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-
-    .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px,1fr)); gap: 1.3rem; }
-    .pcard {
-      background: var(--beige); border-radius: 16px; overflow: hidden; cursor: pointer;
-      transition: transform .3s, box-shadow .3s; border: 1px solid rgba(200,217,230,.45);
-    }
-    .pcard:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(47,65,86,.12); }
-    .pcard.hidden { display: none; }
-
-    .ctop { height: 7px; }
-    .csky    { background: var(--sky); }
-    .cazalea { background: var(--azalea); }
-    .cnavy   { background: var(--navy); }
-    .cpink   { background: var(--pale); border-bottom: 1px solid var(--azalea); }
-
-    .cbody { padding: 1.3rem; }
-    .cmeta { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem; }
-    .ccat { font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--navy-lt); }
-    .cstatus { font-size: .62rem; font-weight: 600; padding: .18rem .55rem; border-radius: 10px; }
-    .sdone { background: #e8f5e9; color: #2e7d32; }
-    .swip  { background: #fff8e1; color: #f57f17; }
-    .sstage { background: var(--sky); color: var(--navy); }
-
-    .cemoji { font-size: 1.9rem; display: block; margin-bottom: .55rem; }
-    .ctitle { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: .55rem; line-height: 1.25; }
-    .cdesc  { font-size: .82rem; color: var(--navy-mid); line-height: 1.72; margin-bottom: .9rem; }
-    .cstack { display: flex; flex-wrap: wrap; gap: .32rem; }
-    .stag { font-family: var(--mono); font-size: .62rem; padding: .16rem .5rem; background: #fff; color: var(--navy); border-radius: 6px; border: 1px solid var(--sky); }
-    .chint { font-size: .7rem; color: var(--navy-lt); margin-top: .9rem; opacity: 0; transition: opacity .2s; font-style: italic; }
-    .pcard:hover .chint { opacity: 1; }
-
-    /* ── MODAL ── */
-    .moverlay {
-      position: fixed; inset: 0; background: rgba(47,65,86,.48);
-      backdrop-filter: blur(7px); z-index: 500;
-      display: flex; align-items: center; justify-content: center; padding: 2rem;
-      opacity: 0; pointer-events: none; transition: opacity .3s;
-    }
-    .moverlay.open { opacity: 1; pointer-events: all; }
-    .mbox {
-      background: #fff; border-radius: 20px; max-width: 600px; width: 100%;
-      max-height: 85vh; overflow-y: auto; transform: translateY(18px); transition: transform .3s;
-    }
-    .moverlay.open .mbox { transform: translateY(0); }
-    .mtop { height: 10px; border-radius: 20px 20px 0 0; }
-    .minner { padding: 2rem; }
-    .mhead { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.2rem; }
-    .memoji { font-size: 2.3rem; line-height: 1; flex-shrink: 0; }
-    .mtg { display: flex; align-items: flex-start; gap: .8rem; }
-    .mtitle { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--navy); }
-    .msub { font-size: .78rem; color: var(--navy-lt); margin-top: .2rem; }
-    .mclose { background: var(--beige); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; color: var(--navy); transition: background .2s; flex-shrink: 0; }
-    .mclose:hover { background: var(--azalea); }
-    .mdesc { font-size: .9rem; line-height: 1.82; color: var(--navy-mid); margin-bottom: 1.5rem; }
-    .mlabel { font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--navy-lt); margin-bottom: .5rem; margin-top: 1.2rem; }
-    .mstack { display: flex; flex-wrap: wrap; gap: .38rem; }
-    .mtag { font-family: var(--mono); font-size: .7rem; padding: .26rem .68rem; background: var(--beige); color: var(--navy); border-radius: 8px; border: 1px solid var(--sky); }
-    .mhl { display: flex; gap: .5rem; align-items: flex-start; margin-bottom: .5rem; }
-    .mhl-dot { color: var(--azalea); font-size: 1rem; line-height: 1.4; flex-shrink: 0; }
-    .mhl-txt { font-size: .85rem; color: var(--navy-mid); }
-
-    /* ── CONTACT ── */
-    #contact { background: var(--navy); padding: 5.5rem 3.5rem; }
-    .c-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-    .ctitle2 { font-family: var(--serif); font-size: clamp(2rem,4vw,3.2rem); font-weight: 700; color: #fff; line-height: 1.12; margin-bottom: .9rem; }
-    .ctitle2 em { font-style: italic; color: var(--azalea); }
-    .ctxt { font-size: .93rem; color: var(--sky); line-height: 1.8; }
-    .clinks { display: flex; flex-direction: column; gap: .9rem; }
-    .clink {
-      display: flex; align-items: center; gap: 1rem;
-      background: rgba(200,217,230,.08); border: 1px solid rgba(200,217,230,.18);
-      border-radius: 12px; padding: .9rem 1.2rem; text-decoration: none; color: #fff;
-      transition: background .2s, border-color .2s, transform .2s;
-    }
-    .clink:hover { background: rgba(247,201,212,.15); border-color: var(--azalea); transform: translateX(4px); }
-    .cicon { font-size: 1.2rem; flex-shrink: 0; }
-    .clabel { font-family: var(--mono); font-size: .64rem; color: var(--sky); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .1rem; }
-    .cval { font-size: .88rem; font-weight: 500; }
-
-    footer {
-      background: var(--navy); border-top: 1px solid rgba(200,217,230,.1);
-      padding: 1.4rem 3.5rem; display: flex; justify-content: space-between; align-items: center;
-    }
-    .ftxt { font-family: var(--mono); font-size: .7rem; color: var(--sky); opacity: .55; }
-
-    /* ── REVEAL ── */
-    .rv { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
-    .rv.in { opacity: 1; transform: none; }
-    .rvs > * { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
-    .rvs.in > *:nth-child(1) { opacity:1;transform:none;transition-delay:.05s }
-    .rvs.in > *:nth-child(2) { opacity:1;transform:none;transition-delay:.15s }
-    .rvs.in > *:nth-child(3) { opacity:1;transform:none;transition-delay:.25s }
-    .rvs.in > *:nth-child(4) { opacity:1;transform:none;transition-delay:.35s }
-    .rvs.in > *:nth-child(5) { opacity:1;transform:none;transition-delay:.45s }
-    .rvs.in > *:nth-child(6) { opacity:1;transform:none;transition-delay:.55s }
-    .rvs.in > *:nth-child(7) { opacity:1;transform:none;transition-delay:.65s }
-
-    @media (max-width:900px){
-      nav { padding:1rem 1.5rem; }
-      .nav-links { display:none; }
-      #hero, #projects, #contact { padding-left:1.5rem; padding-right:1.5rem; }
-      #skills { padding:3rem 1.5rem; }
-      .hero-inner { grid-template-columns:1fr; }
-      .hero-visual { height:280px; }
-      .c-inner { grid-template-columns:1fr; gap:2rem; }
-      footer { padding:1.2rem 1.5rem; flex-direction:column; gap:.4rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hind Rhdidir — Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Raleway:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;500;600&family=Amiri:ital,wght@1,400&display=swap">
+<style>
+:root{--jac:#3A345B;--qp:#F3C8DD;--mp:#D183A9;--ol:#71557A;--bc:#4B1535;--cream:#FBF3E8;
+--disp:Archivo,'Archivo Black',sans-serif;--body:Raleway,system-ui,sans-serif;--acc:'Cormorant Garamond',Georgia,serif;--mono:'JetBrains Mono',monospace}
+[lang=ar]{--disp:'Noto Kufi Arabic',sans-serif;--body:'Noto Sans Arabic',sans-serif;--acc:Amiri,serif;--mono:'Noto Sans Arabic',sans-serif}
+[lang=ar] *{letter-spacing:0!important;text-transform:none!important}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--jac);font:16px/1.65 var(--body);overflow-x:hidden}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 36px}
+em{font:italic 500 1.08em var(--acc);color:var(--ol)}
+.dk em{color:var(--qp)}
+.fab{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px)}
+.disp{font-family:var(--disp);font-weight:800;font-stretch:125%;line-height:.92;letter-spacing:-.02em;margin:0;text-transform:uppercase}
+[lang=ar] .disp{line-height:1.3}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--jac)}
+.top .w{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between}
+.top a,.top .sp{font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.top a:hover{color:var(--ol)}
+.lang{display:flex;border:1.5px solid var(--jac);border-radius:30px;overflow:hidden}
+.lang button{font:600 12px var(--body);min-width:46px;min-height:36px;border:0;background:transparent;color:var(--jac);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--jac);color:var(--qp)}
+/* hero */
+.hero{padding:56px 0 30px}
+.stage{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:32px;align-items:end;margin-top:0}
+.folder{position:relative;display:block;width:100%;height:340px;margin-top:34px;border:0;background:none;padding:0;cursor:pointer;text-align:start;color:var(--bc);font:inherit;perspective:900px}
+.folder:focus-visible{outline:3px solid var(--jac);outline-offset:8px}
+.fb{position:absolute;inset:0;background:var(--ol);border-radius:0 24px 24px 24px;box-shadow:0 22px 40px -20px rgba(58,52,91,.55);transition:box-shadow .4s}
+.fb:before{content:"";position:absolute;left:0;top:-34px;width:42%;height:38px;background:var(--ol);border-radius:20px 20px 0 0}
+.paper{position:absolute;left:7%;right:7%;top:16px;bottom:70px;padding:18px 22px;background:#FFFDF8 repeating-linear-gradient(transparent 0 25px,rgba(113,85,122,.2) 25px 26px);border-radius:6px 6px 0 0;box-shadow:0 -3px 12px rgba(0,0,0,.14);transform:rotate(-1.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:peek 4.5s ease-in-out infinite}
+.paper b{display:block;width:38%;height:8px;border-radius:4px;background:var(--mp)}
+.paper u{display:block;height:6px;margin-top:15px;border-radius:3px;background:rgba(113,85,122,.28)}
+.paper s{position:absolute;right:20px;top:16px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,var(--mp) 0 34%,var(--bc) 36%)}
+.ff{position:absolute;left:0;right:0;bottom:0;height:76%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:26px 28px;background-color:var(--mp);border-radius:0 24px 24px 24px;box-shadow:0 -10px 24px -12px rgba(0,0,0,.25);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ff small{font:600 11px var(--mono);letter-spacing:.16em}
+.ff span{font:italic 600 clamp(40px,5vw,62px)/1 var(--acc)}
+.folder:hover .paper,.folder:focus-visible .paper{transform:translateY(-38px) rotate(0);animation:none}
+.folder:hover .ff,.folder:focus-visible .ff{transform:rotateX(-10deg)}
+.folder:hover .fb{box-shadow:0 34px 56px -18px rgba(58,52,91,.7)}
+@keyframes peek{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(-1deg)}}
+.chip{background:var(--jac);color:var(--cream);border-radius:18px;padding:16px 20px;font:500 13px var(--mono)}
+.c1{transform:rotate(-4deg);width:max-content;max-width:100%}
+.c2{transform:rotate(4deg);background:var(--bc);margin-top:20px}
+.c2 div{display:flex;justify-content:space-between;gap:18px;padding:5px 0;font:500 13px var(--body)}
+.c2 b{color:var(--mp)}
+.tagl{margin:22px 0 0;font:700 13px/1.35 var(--disp);font-stretch:110%;text-transform:uppercase;letter-spacing:.03em}
+.nm{font-size:clamp(28px,3.4vw,44px);text-align:start}
+.rl{margin:10px 0 0;font:500 14px var(--body)}
+/* bands & tabs */
+.tabs{display:flex;padding-top:56px}
+.tab{font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;padding:12px 30px;border-radius:16px 16px 0 0;margin-inline-end:-12px;color:var(--qp);text-decoration:none}
+.tab:first-child{background:var(--jac);z-index:2}.tab:nth-child(2){background:var(--ol)}
+.band{background:var(--jac);color:var(--cream);padding:48px 0 64px}
+.band .tabs{padding-top:0}
+.win{background:var(--cream);color:var(--jac);border-radius:16px;overflow:hidden;box-shadow:0 0 0 6px var(--ol)}
+.dots{display:flex;gap:7px;padding:12px 16px;background:#fff}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--mp)}.dots i:nth-child(2){background:var(--ol)}.dots i:nth-child(3){background:var(--jac)}
+.wb{display:flex;flex-wrap:wrap;gap:24px 48px;padding:32px;align-items:flex-start}
+.pill{display:inline-block;background:#fff;border:1.5px solid var(--jac);border-radius:30px;padding:6px 20px;font-weight:600}
+.wb p{margin:14px 0 0;max-width:520px}
+/* metrics */
+.sec{padding:88px 0 0}
+.sh{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:baseline;margin-bottom:44px}
+h2.disp{font-size:clamp(34px,6vw,76px)}
+/* folders */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:56px 28px;padding-top:30px}
+.fd{position:relative;border-radius:0 22px 22px 22px;padding:34px 28px 28px;display:flex;flex-direction:column;background-color:var(--bg);color:var(--fg);transition:transform .25s}
+.fd:hover{transform:translateY(-6px)}
+.fd:before{content:"";position:absolute;left:0;top:-30px;width:44%;height:34px;background:var(--bg);border-radius:18px 18px 0 0}
+.fd .tb{position:absolute;left:18px;top:-24px;font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;z-index:1}
+[dir=rtl] .fd:before{left:auto;right:0}[dir=rtl] .fd .tb{left:auto;right:18px}
+.f1{--bg:var(--mp);--fg:var(--bc)}.f2{--bg:var(--jac);--fg:var(--cream)}.f3{--bg:var(--ol);--fg:var(--cream)}.f4{--bg:var(--bc);--fg:var(--qp)}.f5{--bg:var(--qp);--fg:var(--bc)}.f6{--bg:var(--mp);--fg:var(--bc)}
+.fd .no{font:500 12px var(--mono);display:flex;justify-content:space-between;align-items:center}
+.st{border:1px solid currentColor;border-radius:20px;padding:1px 12px;font:600 11px var(--body)}
+.fd h3{margin:18px 0 8px;font:800 25px/1.1 var(--disp);font-stretch:112%;text-transform:uppercase}
+[lang=ar] .fd h3{line-height:1.4}
+.fd p{margin:0 0 16px;font-size:15px}
+.tg{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tg span{border-radius:8px;background:rgba(255,255,255,.2);padding:2px 10px;font:12px var(--mono)}
+.f5 .tg span{background:rgba(75,21,53,.1)}
+.ct .fd{--bg:#F4EBDD;--fg:var(--jac);box-shadow:0 0 0 1.5px var(--jac)}
+.ct .fd:before{box-shadow:inset 0 0 0 0}
+.ct h3{font-size:21px}
+.ct .no b{color:var(--ol)}
+/* letter */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(58,52,91,.74);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ov.o{opacity:1;visibility:visible}
+.sheet{position:relative;max-width:640px;width:100%;max-height:88vh;overflow:auto;background:#FFFDF8 repeating-linear-gradient(transparent 0 33px,rgba(113,85,122,.16) 33px 34px);border-top:10px solid var(--mp);border-radius:4px 4px 14px 14px;padding:40px 48px 30px;box-shadow:0 30px 80px rgba(0,0,0,.4);color:var(--jac);transform:translateY(90px) rotate(-2.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ov.o .sheet{transform:none}
+.sheet h3{margin:0 0 34px;font:italic 600 30px/34px var(--acc);color:var(--ol)}
+.sheet p{margin:0 0 34px;font:500 20px/34px var(--acc)}
+[lang=ar] .sheet p{font-size:21px}
+.sheet .sg{font:italic 600 42px/34px var(--acc);color:var(--mp);margin:0;text-align:end}
+.x{position:sticky;top:0;float:inline-end;margin:-26px -34px 0 0;width:44px;height:44px;border:0;border-radius:50%;background:var(--jac);color:var(--qp);font-size:16px;cursor:pointer;z-index:2}
+[dir=rtl] .x{margin:-26px 0 0 -34px}
+/* skills folder */
+.skf{margin-top:56px}
+.skf>h3{font-size:clamp(28px,4.4vw,52px);margin:0 0 22px;color:var(--cream)}
+.skt{display:flex;padding-inline-start:12px}
+.sub{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;min-height:46px;padding:0 30px;border:0;border-radius:16px 16px 0 0;margin-inline-end:-10px;cursor:pointer;background:var(--ol);color:var(--qp);position:relative}
+.sub[aria-selected=true]{background:var(--mp);color:var(--bc);z-index:2}
+.skb{background-color:var(--mp);color:var(--bc);border-radius:0 20px 20px 20px;padding:30px}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.skb [role=tabpanel][hidden]{display:none!important}
+.hg h4{margin:0 0 12px;font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase}
+.cp{margin:0}
+.cp span{display:inline-block;margin:0 8px 8px 0;padding:6px 14px;background:var(--qp);border-radius:20px;font:500 13px var(--mono);transition:transform .2s}
+[dir=rtl] .cp span{margin:0 0 8px 8px}
+.cp span:hover{transform:translateY(-3px) rotate(-2deg)}
+/* experience, features, timeline */
+.xp{padding-top:40px}
+.xc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 40px;margin:0 0 20px}
+.xc h4{margin:0 0 8px;font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mp)}
+.xc ul,.fl{margin:0;padding-inline-start:18px;font-size:15px}
+.fl{margin-bottom:16px;font-size:14px}
+.tl{list-style:none;margin:0;padding:0;padding-inline-start:38px;position:relative;max-width:760px}
+.tl:before{content:"";position:absolute;inset-block:10px;inset-inline-start:8px;width:2px;background:linear-gradient(var(--ol),var(--mp))}
+.tl li{position:relative;margin-bottom:26px}
+.dt{position:absolute;inset-inline-start:-38px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--cream);border:3px solid var(--mp)}
+.tl .cur .dt{background:var(--mp)}
+.tc{background:#F4EBDD;border-radius:0 18px 18px 18px;padding:20px 26px;box-shadow:0 0 0 1.5px var(--jac);transition:transform .25s}
+.tc:hover{transform:translateX(6px)}
+[dir=rtl] .tc:hover{transform:translateX(-6px)}
+.tc h3{margin:6px 0;font:800 22px var(--disp);font-stretch:112%;text-transform:uppercase}
+.tc p{margin:0;font-size:15px}
+.yr{font:600 11px var(--mono);letter-spacing:.1em;color:var(--ol);text-transform:uppercase}
+.ph .tc{background:transparent;box-shadow:none;border:1.5px dashed var(--ol)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.paper{animation:none}.js .rv,.sheet,.tc,.fd{transition:none!important;opacity:1;transform:none}}
+.idb{flex:1 1 260px;background:var(--qp);color:var(--bc);border-radius:16px;padding:22px 24px;transform:rotate(1.5deg)}
+.idb b{display:block;font:800 30px/1 var(--disp);font-stretch:120%;margin-bottom:10px}
+.idb p{margin:0;font-size:14px}.idb .g{margin-top:10px;font-weight:700}
+.lgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.lgs span{border:1.5px solid var(--jac);border-radius:20px;padding:3px 14px;font:600 12px var(--body)}
+.sg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.sc{background:var(--qp);border-radius:16px;padding:20px 22px;transition:transform .25s,box-shadow .25s}
+.sc:hover{transform:translateY(-5px);box-shadow:0 14px 26px -14px rgba(75,21,53,.6)}
+.sc svg{width:30px;height:30px;fill:none;stroke:var(--bc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.sc:hover svg{transform:rotate(-8deg) scale(1.1)}
+.sc h5{margin:12px 0 6px;font:800 14px/1.25 var(--disp);font-stretch:112%;text-transform:uppercase}
+.sc p{margin:0;font-size:14px;line-height:1.55}
+/* contact */
+.cs{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between;padding:100px 0 48px}
+.cs h2{font-size:clamp(48px,10vw,128px);color:var(--ol)}
+.cs p{max-width:400px;margin:0 0 20px}
+.cc{flex:1 1 360px;max-width:440px;background:var(--jac);color:var(--cream);border-radius:20px;padding:10px 26px;transform:rotate(2deg)}
+.cc a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:center;min-height:56px;text-decoration:none;border-bottom:1px solid #5a5282;font-size:14px}
+.cc a:last-child{border:0}.cc a:hover{color:var(--qp)}
+.cc small{font:11px var(--mono);color:var(--mp);letter-spacing:.1em}
+.ft{border-top:1px solid var(--jac);padding:18px 0 28px;display:flex;flex-wrap:wrap;justify-content:space-between;font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:820px){.stage{grid-template-columns:1fr}.c1{transform:rotate(-2deg)}.w{padding:0 20px}.nm{text-align:center}.rl{text-align:center}.folder span{font-size:42px}}
+</style>
 </head>
 <body>
+<header class="top"><div class="w">
+<span class="sp">Hind Rhdidir</span>
+<nav><a href="#about" data-i18n="n1"></a><a href="#skills" data-i18n="nsk"></a><a href="#experience" data-i18n="nx"></a><a href="#projects" data-i18n="n2"></a><a href="#education" data-i18n="ne"></a><a href="#certs" data-i18n="n3"></a><a href="#contact" data-i18n="n4"></a></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="false">EN</button><button data-l="fr" aria-pressed="true">FR</button><button data-l="ar" aria-pressed="false">عربي</button></div>
+</div></header>
 
-<!-- NAV -->
-<nav id="nav">
-  <a href="#hero" class="nav-brand">Hind <em>Rhdidir</em></a>
-  <ul class="nav-links">
-    <li><a href="#skills">Compétences</a></li>
-    <li><a href="#projects">Projets</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="mailto:rhdidirhind@gmail.com" class="nav-cta">Me contacter</a>
-</nav>
+<main>
+<div class="w"><section class="hero">
+<div class="stage">
+<div><div class="chip c1">2026 · <span data-i18n="ed"></span><br>@ rhdidirhind</div><p class="tagl" data-i18n="tag"></p></div>
+<button class="folder" id="openLetter" aria-haspopup="dialog" aria-label="Hind Rhdidir"><i class="fb"></i><i class="paper"><b></b><u></u><u></u><u></u><s></s></i><span class="ff fab"><small>ENSEM · GLD</small><span>Hind Rhdidir</span></span></button>
+<div><h1 class="disp nm">Hind<br>Rhdidir</h1><p class="rl" data-i18n="role"></p>
+<div class="chip c2"><div><span data-i18n="k1"></span><b>✓</b></div><div><span data-i18n="k2"></span><b>✓</b></div><div><span data-i18n="k3"></span><b>✓</b></div></div></div>
+</div></section></div>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="blob-1"></div>
-  <div class="blob-2"></div>
-  <div class="blob-3"></div>
-  <div class="hero-inner">
+<section id="about" style="margin-top:20px">
+<div class="w"><div class="tabs"><span class="tab" data-i18n="intro"></span><a class="tab" href="#projects" data-i18n="n2"></a></div></div>
+<div class="band dk"><div class="w">
+<div class="win"><div class="dots"><i></i><i></i><i></i></div>
+<div class="wb"><div style="flex:1 1 380px"><span class="pill" data-i18n="hi"></span><p data-i18n="bio"></p><div class="lgs"><span data-i18n="lg1"></span><span data-i18n="lg2"></span><span data-i18n="lg3"></span></div></div><div class="idb"><b>ENSEM</b><p data-i18n="idn"></p><p data-i18n="idu"></p><p class="g" data-i18n="idg"></p></div></div></div>
+<div id="skills" class="skf rv"><h3 class="disp" data-i18n="skt"></h3>
+<div class="skt" role="tablist"><button class="sub" role="tab" id="t-h" aria-selected="true" aria-controls="p-h" data-i18n="hard"></button><button class="sub" role="tab" id="t-s" aria-selected="false" aria-controls="p-s" data-i18n="soft"></button></div>
+<div class="skb fab">
+<div id="p-h" role="tabpanel" aria-labelledby="t-h" class="hg" data-folder="hard">
+<div><h4 data-i18n="s1"></h4><p class="cp"><span>Python</span><span>Java</span><span>PHP</span><span>JavaScript</span><span>C / C++</span><span>SQL</span><span>PL/SQL</span></p></div>
+<div><h4 data-i18n="s2"></h4><p class="cp"><span>HTML / CSS</span><span>Bootstrap</span><span>Tailwind CSS</span><span>Next.js / React</span></p></div>
+<div><h4 data-i18n="s5"></h4><p class="cp"><span>MySQL</span><span>PostgreSQL (Supabase)</span></p></div>
+<div><h4 data-i18n="s3"></h4><p class="cp"><span>Pandas</span><span>Scikit-learn</span><span>TensorFlow</span><span>Hugging Face</span><span>YOLOv8</span><span>spaCy (NLP)</span><span>LLMs / RAG</span><span>Computer Vision</span><span>Prompt Engineering</span></p></div>
+<div><h4 data-i18n="s4"></h4><p class="cp"><span>Git</span><span>GitHub</span><span>Vercel</span><span>Linux</span><span>n8n</span></p></div>
+<div><h4 data-i18n="s6"></h4><p class="cp"><span>UML</span><span>PowerAMC</span><span>Merise</span><span>OWL / SPARQL</span></p></div></div>
+<div id="p-s" role="tabpanel" aria-labelledby="t-s" data-folder="soft" hidden><div class="sg2"><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h5>Analytical Thinking &amp; Problem Solving</h5><p data-i18n="sd1"></p></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h5>Attention to Detail &amp; Observation</h5><p data-i18n="sd2"></p></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="2"/></svg><h5>Curiosity &amp; Continuous Learning</h5><p data-i18n="sd3"></p></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h5>Clear Communication &amp; Synthesis</h5><p data-i18n="sd4"></p></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h5>Composure &amp; Autonomy</h5><p data-i18n="sd5"></p></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h5>User Empathy</h5><p data-i18n="sd6"></p></div></div></div>
+</div></div>
+</div></div></section>
 
-    <div>
-      <div class="hero-eyebrow">Génie Logiciel & Digitalisation · ENSEM</div>
-      <h1 class="hero-name">Hind<br><em>Rhdidir</em></h1>
-      <div class="hero-role-wrap">
-        <span class="hero-role" id="role-el">Software Engineer</span>
-      </div>
-      <p class="hero-bio">
-        Étudiante ingénieure passionnée par la technologie et l'innovation. Curieuse, rigoureuse et toujours motivée à apprendre, je m'investis dans chaque projet avec créativité et engagement.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-p">Voir mes projets →</a>
-        <a href="#contact" class="btn-o">Me contacter</a>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="o-ring or1"></div>
-      <div class="o-ring or2"></div>
-      <div class="o-ring or3"></div>
-      <div class="o-center"><span class="o-initials">HR</span></div>
-      <span class="o-badge ob1">🌐 Web Dev</span>
-      <span class="o-badge ob2">🤖 AI & ML</span>
-      <span class="o-badge ob3">📊 Data</span>
-      <span class="o-badge ob4">⚙️ Systèmes</span>
-      <span class="o-badge ob5">🗄️ Database</span>
-      <span class="o-badge ob6">🧠 NLP</span>
-    </div>
-
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="sk-inner">
-    <div class="sk-eyebrow">Stack Technique</div>
-    <div class="sk-groups rvs">
-      <div>
-        <div class="sk-group-label">Langages</div>
-        <div class="sk-pills">
-          <span class="sk-pill">C / C++</span>
-          <span class="sk-pill">Python</span>
-          <span class="sk-pill">Java</span>
-          <span class="sk-pill">JavaScript</span>
-          <span class="sk-pill">SQL / PL/SQL</span>
-        </div>
-      </div>
-      <div>
-        <div class="sk-group-label">Web & Frontend</div>
-        <div class="sk-pills">
-          <span class="sk-pill">HTML / CSS</span>
-          <span class="sk-pill">Bootstrap</span>
-        </div>
-      </div>
-      <div>
-        <div class="sk-group-label">IA & Data</div>
-        <div class="sk-pills">
-          <span class="sk-pill">Pandas</span>
-          <span class="sk-pill">Scikit-learn</span>
-          <span class="sk-pill">TensorFlow</span>
-          <span class="sk-pill">Hugging Face</span>
-          <span class="sk-pill">LLMs / RAG</span>
-          <span class="sk-pill">Computer Vision</span>
-        </div>
-      </div>
-      <div>
-        <div class="sk-group-label">Conception</div>
-        <div class="sk-pills">
-          <span class="sk-pill">UML</span>
-          <span class="sk-pill">Merise</span>
-          <span class="sk-pill">OWL / SPARQL</span>
-          <span class="sk-pill">Linux</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="proj-wrap">
-    <div class="sec-eyebrow">Réalisations</div>
-    <h2 class="sec-title">Mes <em>Projets</em></h2>
-    <div class="sec-rule"></div>
-
-    <div class="filter-bar">
-      <button class="fbtn active" data-f="all">Tous (6)</button>
-      <button class="fbtn" data-f="data">🤖 Data & IA</button>
-      <button class="fbtn" data-f="web">🌐 Web</button>
-      <button class="fbtn" data-f="sys" style="display:none"></button>
-    </div>
-
-    <div class="pgrid rvs" id="pgrid">
-
-      <!-- 1. Scene Narrator -->
-      <div class="pcard" data-cat="data" onclick="oModal('scene')">
-        <div class="ctop cazalea"></div>
-        <div class="cbody">
-          <div class="cmeta">
-            <span class="ccat">Vision & NLP · AI Fundamentals</span>
-            <span class="cstatus sdone">✓ Réalisé</span>
-          </div>
-          <span class="cemoji">👁️</span>
-          <h3 class="ctitle">Scene Narrator</h3>
-          <p class="cdesc">Visual Question Answering System — détecte les objets via YOLOv8, analyse la question avec spaCy et génère une réponse naturelle (comptage, existence, couleur).</p>
-          <div class="cstack">
-            <span class="stag">Python</span>
-            <span class="stag">YOLOv8</span>
-            <span class="stag">spaCy</span>
-            <span class="stag">NLP</span>
-            <span class="stag">HuggingFace</span>
-          </div>
-          <div class="chint">Cliquer pour les détails →</div>
-        </div>
-      </div>
-
-      <!-- 2. Plateforme Médicale -->
-      <div class="pcard" data-cat="data" onclick="oModal('medical')">
-        <div class="ctop csky"></div>
-        <div class="cbody">
-          <div class="cmeta">
-            <span class="ccat">LLMs · RAG</span>
-            <span class="cstatus sdone">✓ Réalisé</span>
-          </div>
-          <span class="cemoji">🏥</span>
-          <h3 class="ctitle">Plateforme Médicale</h3>
-          <p class="cdesc">Plateforme intelligente utilisant des LLMs et une architecture RAG pour répondre à des questions complexes à partir de documents médicaux.</p>
-          <div class="cstack">
-            <span class="stag">Python</span>
-            <span class="stag">LLMs</span>
-            <span class="stag">RAG</span>
-            <span class="stag">Hugging Face</span>
-          </div>
-          <div class="chint">Cliquer pour les détails →</div>
-        </div>
-      </div>
-
-      <!-- 3. CMMS CHU -->
-      <div class="pcard" data-cat="web" onclick="oModal('cmms')">
-        <div class="ctop cnavy"></div>
-        <div class="cbody">
-          <div class="cmeta">
-            <span class="ccat">Web · Stage</span>
-            <span class="cstatus sstage">Stage CHU</span>
-          </div>
-          <span class="cemoji">🏨</span>
-          <h3 class="ctitle">CMMS — CHU Marrakech</h3>
-          <p class="cdesc">Système de Gestion de Maintenance Assistée par Ordinateur pour les équipements du CHU Mohammed VI. Frontend, backend, BDD et conception UML.</p>
-          <div class="cstack">
-            <span class="stag">Full Stack</span>
-            <span class="stag">Java</span>
-            <span class="stag">SQL</span>
-            <span class="stag">UML</span>
-          </div>
-          <div class="chint">Cliquer pour les détails →</div>
-        </div>
-      </div>
-
-      <!-- 4. PCA Environnement -->
-      <div class="pcard" data-cat="data" onclick="oModal('pca')">
-        <div class="ctop cazalea"></div>
-        <div class="cbody">
-          <div class="cmeta">
-            <span class="ccat">Data Science</span>
-            <span class="cstatus sdone">✓ Réalisé</span>
-          </div>
-          <span class="cemoji">📊</span>
-          <h3 class="ctitle">Analyse Environnementale (PCA)</h3>
-          <p class="cdesc">Système d'alerte prédictif basé sur un score factoriel PCA, permettant l'identification de 100% des pics de pollution majeurs.</p>
-          <div class="cstack">
-            <span class="stag">Python</span>
-            <span class="stag">Pandas</span>
-            <span class="stag">Scikit-learn</span>
-            <span class="stag">PCA</span>
-          </div>
-          <div class="chint">Cliquer pour les détails →</div>
-        </div>
-      </div>
-
-      <!-- 5. Ontologie Trafic -->
-      <div class="pcard" data-cat="data" onclick="oModal('onto')">
-        <div class="ctop csky"></div>
-        <div class="cbody">
-          <div class="cmeta">
-            <span class="ccat">Web Sémantique · PFA</span>
-            <span class="cstatus swip">⏳ En cours</span>
-          </div>
-          <span class="cemoji">🚗</span>
-          <h3 class="ctitle">Ontologie Trafic Routier</h3>
-          <p class="cdesc">Projet de fin d'études : conception d'une ontologie OWL/SPARQL pour le trafic routier et interface d'analyse de données de prévention.</p>
-          <div class="cstack">
-            <span class="stag">OWL</span>
-            <span class="stag">SPARQL</span>
-            <span class="stag">Python</span>
-            <span class="stag">Protégé</span>
-          </div>
-          <div class="chint">Cliquer pour les détails →</div>
-        </div>
-      </div>
-
-      <!-- 6. School Management -->
-      <div class="pcard" data-cat="web" onclick="oModal('school')">
-        <div class="ctop cazalea"></div>
-        <div class="cbody">
-          <div class="cmeta">
-            <span class="ccat">Web</span>
-            <span class="cstatus sdone">✓ Réalisé</span>
-          </div>
-          <span class="cemoji">🎓</span>
-          <h3 class="ctitle">Portail de Gestion Scolaire</h3>
-          <p class="cdesc">Portail académique pour ENSI avec authentification multi-rôles, messagerie interne, notes, emplois du temps et réservation de repas.</p>
-          <div class="cstack">
-            <span class="stag">HTML/CSS</span>
-            <span class="stag">JavaScript</span>
-            <span class="stag">PHP</span>
-            <span class="stag">MySQL</span>
-          </div>
-          <div class="chint">Cliquer pour les détails →</div>
-        </div>
-      </div>
+<div class="w">
 
 
+<section id="experience" class="sec"><div class="sh"><h2 class="disp" data-i18n="hx"></h2><span class="rl">[01]</span></div>
+<article class="fd f2 fab xp rv"><span class="tb" data-i18n="ytab"></span><div class="no"><span>FGMED · Casablanca</span><span class="st" data-i18n="yper"></span></div><h3 data-i18n="yrole"></h3>
+<div class="xc"><div><h4 data-i18n="xmh"></h4><ul data-i18n="yml"></ul></div></div>
+<div class="tg"><span>Next.js (React 18)</span><span>Tailwind CSS</span><span>Supabase (PostgreSQL, RLS)</span><span>Git</span><span>GitHub</span><span>Vercel</span></div></article>
+<article class="fd f3 fab xp rv" style="margin-top:56px"><span class="tb" data-i18n="xtab"></span><div class="no"><span>CHU Mohammed VI · Marrakech</span><span class="st" data-i18n="xper"></span></div><h3 data-i18n="xrole"></h3>
+<div class="xc"><div><h4 data-i18n="xmh"></h4><ul data-i18n="xml"></ul></div><div><h4 data-i18n="xrh"></h4><ul data-i18n="xrl"></ul></div></div>
+<div class="tg"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>Bootstrap</span><span>HTML/CSS</span><span>PowerAMC</span></div></article></section>
 
-    </div>
-  </div>
-</section>
+<section id="projects" class="sec"><div class="sh"><h2 class="disp" data-i18n="h2p"></h2><span class="rl">[05]</span></div>
+<div class="grid">
+<article class="fd f1 fab rv"><span class="tb">2026 · AI</span><div class="no"><span>01</span><span class="st" data-i18n="done"></span></div><h3>Scene Narrator</h3><p data-i18n="p1"></p><ul class="fl" data-i18n="f1"></ul><div class="tg"><span>Python</span><span>YOLOv8</span><span>spaCy</span><span>NLP</span></div></article>
+<article class="fd f3 fab rv"><span class="tb">2026 · LLM</span><div class="no"><span>02</span><span class="st" data-i18n="done"></span></div><h3 data-i18n="t2"></h3><p data-i18n="p2"></p><ul class="fl" data-i18n="f2"></ul><div class="tg"><span>Python</span><span>LLMs</span><span>RAG</span><span>Hugging Face</span></div></article>
+<article class="fd f4 fab rv"><span class="tb">2025 · Data</span><div class="no"><span>04</span><span class="st" data-i18n="done"></span></div><h3 data-i18n="t4"></h3><p data-i18n="p4"></p><ul class="fl" data-i18n="f4"></ul><div class="tg"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>PCA</span></div></article>
+<article class="fd f5 fab rv"><span class="tb">2026 · PFA</span><div class="no"><span>05</span><span class="st" data-i18n="wip"></span></div><h3 data-i18n="t5"></h3><p data-i18n="p5"></p><ul class="fl" data-i18n="f5"></ul><div class="tg"><span>OWL</span><span>SPARQL</span><span>NLP</span><span>Protégé</span></div></article>
+<article class="fd f6 fab rv"><span class="tb">2024 · Web</span><div class="no"><span>06</span><span class="st" data-i18n="done"></span></div><h3 data-i18n="t6"></h3><p data-i18n="p6"></p><ul class="fl" data-i18n="f6"></ul><div class="tg"><span>HTML/CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div></article>
+</div></section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="c-inner">
-    <div class="rv">
-      <div class="sec-eyebrow" style="color:var(--sky)">Restons en contact</div>
-      <h2 class="ctitle2">Travaillons<br><em>ensemble</em></h2>
-      <p class="ctxt">Disponible pour un stage PFA, une alternance ou toute opportunité en Data, IA ou développement logiciel. N'hésitez pas à me contacter !</p>
-    </div>
-    <div class="clinks rv">
-      <a href="mailto:rhdidirhind@gmail.com" class="clink">
-        <span class="cicon">✉️</span>
-        <div><div class="clabel">Email</div><div class="cval">rhdidirhind@gmail.com</div></div>
-      </a>
-      <a href="tel:+212606648554" class="clink">
-        <span class="cicon">📱</span>
-        <div><div class="clabel">Téléphone</div><div class="cval">+212 6 06 64 85 54</div></div>
-      </a>
-      <a href="https://www.linkedin.com/in/hind-rhdidir-910678332" target="_blank" class="clink">
-        <span class="cicon">💼</span>
-        <div><div class="clabel">LinkedIn</div><div class="cval">hind-rhdidir-910678332</div></div>
-      </a>
-      <a class="clink" style="cursor:default">
-        <span class="cicon">📍</span>
-        <div><div class="clabel">Localisation</div><div class="cval">Marrakech, Maroc</div></div>
-      </a>
-    </div>
-  </div>
-</section>
+<section id="education" class="sec"><div class="sh"><h2 class="disp" data-i18n="he"></h2><span class="rl">Academic Journey</span></div>
+<ol class="tl">
+<li class="rv"><span class="dt"></span><div class="tc"><span class="yr" data-i18n="e0y"></span><h3 data-i18n="e0t"></h3><p data-i18n="e0d"></p></div></li>
+<li class="rv cur"><span class="dt"></span><div class="tc"><span class="yr" data-i18n="e1y"></span><h3>ENSEM · Casablanca</h3><p data-i18n="e1d"></p></div></li>
+</ol></section>
 
-<footer>
-  <div class="ftxt">Hind Rhdidir · Génie Logiciel & Digitalisation · ENSEM</div>
-  <div class="ftxt">2026</div>
-</footer>
+<section id="certs" class="sec ct"><div class="sh"><h2 class="disp" data-i18n="h2c"></h2><span class="rl">DataCamp</span></div>
+<div class="grid">
+<article class="fd fab"><span class="tb">DataCamp</span><div class="no"><b>#50,962,246</b><span>2 H</span></div><h3>Understanding Artificial Intelligence</h3><p class="rl">Statement of Accomplishment</p></article>
+<article class="fd fab"><span class="tb">DataCamp</span><div class="no"><b>#51,025,410</b><span>1 H</span></div><h3>Understanding Prompt Engineering</h3><p class="rl">Statement of Accomplishment</p></article>
+<article class="fd fab"><span class="tb">DataCamp</span><div class="no"><b>#51,257,198</b><span>3 H</span></div><h3>Introduction to Workflow Automation with n8n</h3><p class="rl">Statement of Accomplishment</p></article>
+</div></section>
 
-<!-- MODAL -->
-<div class="moverlay" id="moverlay" onclick="cModalOut(event)">
-  <div class="mbox">
-    <div class="mtop" id="mtop"></div>
-    <div class="minner">
-      <div class="mhead">
-        <div class="mtg">
-          <span class="memoji" id="memoji"></span>
-          <div>
-            <div class="mtitle" id="mtitle"></div>
-            <div class="msub" id="msub"></div>
-          </div>
-        </div>
-        <button class="mclose" onclick="cModal()">✕</button>
-      </div>
-      <div class="mdesc" id="mdesc"></div>
-      <div class="mlabel">Stack Technique</div>
-      <div class="mstack" id="mstack"></div>
-      <div class="mlabel" id="mhllabel"></div>
-      <div id="mhl"></div>
-    </div>
-  </div>
+<section id="contact" class="cs">
+<div><h2 class="disp" data-i18n="h2k"></h2><p style="margin-top:26px" data-i18n="ctxt"></p></div>
+<div class="cc">
+<a href="mailto:rhdidirhind@gmail.com"><small data-i18n="l1"></small><span dir="ltr">rhdidirhind@gmail.com</span></a>
+<a href="tel:+212606648554"><small data-i18n="l2"></small><span dir="ltr">+212 6 06 64 85 54</span></a>
+<a href="https://www.linkedin.com/in/hind-rhdidir-910678332" target="_blank" rel="noopener"><small>LINKEDIN</small><span dir="ltr">hind-rhdidir-910678332</span></a>
+<a href="#top" style="pointer-events:none"><small data-i18n="l3"></small><span data-i18n="city"></span></a>
+</div></section>
+<div class="ft"><span>Hind Rhdidir</span><span data-i18n="foot"></span><span>20(26)</span></div>
 </div>
+</main>
 
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Lettre" aria-hidden="true"><div class="sheet"><button class="x" id="cx" aria-label="Close">✕</button><div id="lbody"></div></div></div>
 <script>
-/* ── ROLE TYPING ── */
-const roles = ["Software Engineer","Développeuse Full Stack","Data & AI Builder","Ingénieure Logicielle","Web Developer"];
-let ri=0,ci=0,del=false;
-const rEl = document.getElementById('role-el');
-function type(){
-  const cur=roles[ri];
-  if(!del){ rEl.textContent=cur.slice(0,++ci); if(ci===cur.length){del=true;setTimeout(type,2000);return;} }
-  else { rEl.textContent=cur.slice(0,--ci); if(ci===0){del=false;ri=(ri+1)%roles.length;} }
-  setTimeout(type,del?38:68);
-}
-setTimeout(type,1000);
-
-/* ── NAV SCROLL ── */
-window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40));
-
-/* ── REVEAL ── */
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');})},{threshold:.1});
-document.querySelectorAll('.rv,.rvs').forEach(el=>obs.observe(el));
-
-/* ── FILTER ── */
-document.querySelectorAll('.fbtn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const f=btn.dataset.f;
-    document.querySelectorAll('.pcard').forEach(c=>{
-      c.classList.toggle('hidden', f!=='all' && c.dataset.cat!==f);
-    });
-  });
-});
-
-/* ── MODAL DATA ── */
-const MD = {
-  scene:{
-    emoji:'👁️',title:'Scene Narrator',sub:'Visual Question Answering · AI Fundamentals  · 2026',color:'var(--azalea)',
-    desc:'Pipeline de Visual Question Answering (VQA) en 3 étapes : (1) Détection d\'objets via YOLOv8 (ultralytics) ou Faster R-CNN — chaque objet retourne classe, score de confiance et bounding box. (2) Analyse NLP de la question avec spaCy (POS tags, arcs de dépendance) pour identifier le type de question et l\'objet cible. (3) Moteur de réponse qui mappe les détections aux 3 types de questions : comptage ("How many?"), existence ("Is there a?") et couleur ("What color is?"). Retourne une phrase grammaticalement correcte en langage naturel.',
-    stack:['Python 3.10+','YOLOv8 (ultralytics)','Faster R-CNN (torchvision)','spaCy','HuggingFace','Computer Vision','NLP'],
-    hl:['Détection multi-objets avec score de confiance et bounding box','3 types de questions : comptage, existence, couleur','Réponse en langage naturel grammaticalement correcte']
-  },
-  medical:{
-    emoji:'🏥',title:'Plateforme Médicale Intelligente',sub:'LLMs + Architecture RAG · 2026',color:'var(--sky)',
-    desc:'Développement d\'une plateforme médicale intelligente exploitant des modèles LLMs combinés à une architecture RAG (Retrieval-Augmented Generation). Le système répond à des questions médicales complexes en s\'appuyant sur une base documentaire, garantissant des réponses sourcées et fiables extraites directement des documents fournis.',
-    stack:['Python','LLMs','RAG','Hugging Face','Vector Database','FastAPI'],
-    hl:['Architecture RAG complète (indexation + requêtage)','Réponses fondées sur les documents médicaux','Interface de Q&R interactive']
-  },
-  cmms:{
-    emoji:'🏨',title:'CMMS — CHU Mohammed VI',sub:'Stage professionnel · Août–Septembre 2025',color:'var(--navy)',
-    desc:'Stage au CHU Mohammed VI de Marrakech : développement complet d\'un Système de Gestion de la Maintenance Assistée par Ordinateur (GMAO/CMMS) pour la gestion des équipements hospitaliers. Projet inspiré du logiciel industriel Coswin, couvrant intégralement le frontend, le backend, la base de données et la conception UML/Merise.',
-    stack:['Full Stack','Java','JavaScript','Bootstrap','SQL/PL/SQL','UML','Merise'],
-    hl:['Gestion du cycle de vie complet des équipements','Planification des maintenances préventives et correctives','Tableaux de bord et reporting']
-  },
-  pca:{
-    emoji:'📊',title:'Analyse Environnementale Multivariée',sub:'PCA · Data Science · 2025',color:'var(--azalea)',
-    desc:'Développement d\'un système d\'alerte prédictif environnemental reposant sur une Analyse en Composantes Principales (PCA) multivariée. Construction d\'un score factoriel synthétique qui agrège plusieurs indicateurs de pollution. Résultat : identification de 100% des pics de pollution majeurs avec un minimum de fausses alertes.',
-    stack:['Python','Pandas','NumPy','Scikit-learn','Matplotlib','PCA','Statistiques multivariées'],
-    hl:['100% des pics de pollution majeurs détectés','Score factoriel synthétique multi-indicateurs','Visualisations et interprétation des composantes']
-  },
-  onto:{
-    emoji:'🚗',title:'Ontologie — Trafic Routier (PFA)',sub:'Projet de Fin d\'Année · En cours · 2026',color:'var(--sky)',
-    desc:'Projet de fin d\'études (PFA) en cours : conception et formalisation d\'une ontologie OWL/SPARQL dédiée au domaine du trafic routier et de la sécurité routière. Développement d\'une interface d\'exploitation permettant d\'interroger la base de connaissances par des requêtes SPARQL et d\'analyser des données de prévention routière.',
-    stack:['OWL','SPARQL','Protégé','Python','Web Sémantique','RDF','RDFS'],
-    hl:['Modélisation formelle du domaine trafic & sécurité','Requêtes SPARQL avancées sur la base de connaissances','Interface d\'analyse et de visualisation des données']
-  },
-  school:{
-    emoji:'🎓',title:'Portail de Gestion Scolaire',sub:'Projet académique · ENSI · 2024',color:'var(--azalea)',
-    desc:'Conception et développement d\'un portail académique complet pour ENSI. Le système fluidifie les interactions entre étudiants, enseignants et administration avec : authentification sécurisée multi-rôles, messagerie interne, consultation des notes, gestion des emplois du temps et réservation de repas à la cafétéria.',
-    stack:['HTML','CSS','JavaScript','PHP','MySQL','Gestion des rôles','UX Design'],
-    hl:['Authentification sécurisée avec 3 niveaux de rôles','Messagerie interne en temps réel','Réservation de repas intégrée au portail']
-  },
+const T={
+en:{word:"Portfolio",n1:"about",n2:"projects",n3:"certificates",n4:"contact",ed:"Edition",
+tag:"I draw with code,<br>I build with meaning.",role:"Software Engineering student · ENSEM · Marrakech",
+k1:"AI &amp; Machine Learning",k2:"Web &amp; Full Stack",k3:"Data &amp; NLP",
+intro:"introduction",hi:"Hi! I’m Hind",abt:"About<br><em>me</em>",
+bio:"Engineering student in Software Engineering &amp; Digitalisation. Curious, rigorous and always learning, I put creativity into every project — from AI and data to the web.",
+hm:"In <em>numbers</em>",m1:"projects built",m2:"DataCamp certificates",m3:"major pollution peaks detected",m4:"languages: EN · FR · AR",
+h2p:"Selected <em>projects</em>",done:"✓ Completed",wip:"● In progress",intern:"Internship",
+p1:"Visual question answering: YOLOv8 detects objects, spaCy parses the question, and the system answers in natural language.",
+t2:"Medical Platform",p2:"An intelligent platform using LLMs and a RAG architecture to answer complex questions from medical documents.",
+p3:"Computer-aided maintenance management for hospital equipment (Aug–Sep 2025): frontend, backend, database, UML.",
+t4:"Environmental Analysis (PCA)",p4:"A predictive alert system built on a PCA factor score, detecting 100% of major pollution peaks.",
+t5:"Road Traffic Ontology",p5:"End-of-year project: an OWL/SPARQL ontology for road traffic and an interface to analyse prevention data.",
+t6:"School Management Portal",p6:"Academic portal for ENSI: multi-role login, messaging, grades, timetables and meal booking.",
+h2c:"Certi<em>ficates</em>",h2k:"Work<br>with me!",
+ctxt:"Available for an internship, a work-study programme or any opportunity in Data, AI or software development.",
+l1:"EMAIL",l2:"PHONE",l3:"LOCATION",city:"Marrakech, Morocco",foot:"Handmade, line by line"},
+fr:{word:"Portfolio",n1:"à propos",n2:"projets",n3:"certificats",n4:"contact",ed:"Édition",
+tag:"Je dessine avec du code,<br>je construis avec du sens.",role:"Étudiante ingénieure en Génie Logiciel · ENSEM · Marrakech",
+k1:"IA &amp; Machine Learning",k2:"Web &amp; Full Stack",k3:"Data &amp; NLP",
+intro:"introduction",hi:"Salut ! Moi c’est Hind",abt:"À propos<br><em>de moi</em>",
+bio:"Étudiante ingénieure en Génie Logiciel &amp; Digitalisation. Curieuse, rigoureuse et toujours en apprentissage, je mets de la créativité dans chaque projet — de l’IA à la data, jusqu’au web.",
+hm:"En <em>chiffres</em>",m1:"projets réalisés",m2:"certificats DataCamp",m3:"pics de pollution majeurs détectés",m4:"langues : EN · FR · AR",
+h2p:"Projets <em>choisis</em>",done:"✓ Réalisé",wip:"● En cours",intern:"Stage",
+p1:"Visual Question Answering : YOLOv8 détecte les objets, spaCy analyse la question et le système répond en langage naturel.",
+t2:"Plateforme Médicale",p2:"Plateforme intelligente utilisant des LLMs et une architecture RAG pour répondre à des questions complexes à partir de documents médicaux.",
+p3:"Gestion de maintenance assistée par ordinateur pour les équipements hospitaliers (août–sept. 2025) : frontend, backend, BDD, UML.",
+t4:"Analyse Environnementale (PCA)",p4:"Système d’alerte prédictif basé sur un score factoriel PCA, identifiant 100 % des pics de pollution majeurs.",
+t5:"Ontologie Trafic Routier",p5:"Projet de fin d’année : ontologie OWL/SPARQL pour le trafic routier et interface d’analyse de données de prévention.",
+t6:"Portail de Gestion Scolaire",p6:"Portail académique pour l’ENSI : authentification multi-rôles, messagerie, notes, emplois du temps et réservation de repas.",
+h2c:"Certi<em>ficats</em>",h2k:"Travaillons<br>ensemble !",
+ctxt:"Disponible pour un stage, une alternance ou toute opportunité en Data, IA ou développement logiciel.",
+l1:"EMAIL",l2:"TÉLÉPHONE",l3:"LOCALISATION",city:"Marrakech, Maroc",foot:"Fait main, ligne par ligne"},
+ar:{word:"أعمالي",n1:"عني",n2:"المشاريع",n3:"الشهادات",n4:"التواصل",ed:"إصدار",
+tag:"أرسم بالشيفرة،<br>وأبني بالمعنى.",role:"طالبة مهندسة في هندسة البرمجيات · ENSEM · مراكش",
+k1:"الذكاء الاصطناعي والتعلم الآلي",k2:"الويب والتطوير الشامل",k3:"البيانات ومعالجة اللغة",
+intro:"مقدمة",hi:"مرحبًا! أنا هند",abt:"<em>نبذة</em><br>عني",
+bio:"طالبة مهندسة في هندسة البرمجيات والرقمنة. فضولية ودقيقة ودائمة التعلّم، أضع الإبداع في كل مشروع، من الذكاء الاصطناعي والبيانات إلى الويب.",
+hm:"<em>بالأرقام</em>",m1:"مشاريع منجزة",m2:"شهادات DataCamp",m3:"من ذروات التلوث الكبرى تم كشفها",m4:"لغات: EN · FR · AR",
+h2p:"<em>مشاريع</em> مختارة",done:"✓ منجز",wip:"● قيد الإنجاز",intern:"تدريب",
+p1:"نظام للإجابة عن الأسئلة البصرية: يكتشف YOLOv8 الأشياء، ويحلل spaCy السؤال، ثم يجيب النظام بلغة طبيعية.",
+t2:"المنصة الطبية",p2:"منصة ذكية تستخدم نماذج اللغة الكبيرة وبنية RAG للإجابة عن أسئلة معقدة انطلاقًا من وثائق طبية.",
+p3:"تدبير صيانة التجهيزات الاستشفائية بمساعدة الحاسوب (غشت–شتنبر 2025): الواجهة والخلفية وقاعدة البيانات وUML.",
+t4:"التحليل البيئي (PCA)",p4:"نظام إنذار تنبؤي قائم على درجة عاملية من تحليل المكونات الرئيسية، يكشف 100% من ذروات التلوث الكبرى.",
+t5:"أنطولوجيا حركة المرور",p5:"مشروع نهاية السنة: أنطولوجيا OWL/SPARQL لحركة المرور الطرقية وواجهة لتحليل بيانات الوقاية.",
+t6:"بوابة التدبير المدرسي",p6:"بوابة أكاديمية للمدرسة ENSI: دخول متعدد الأدوار، مراسلة، نقط، جداول زمنية وحجز الوجبات.",
+h2c:"<em>الشهادات</em>",h2k:"لنعمل<br>معًا!",
+ctxt:"متاحة لتدريب أو تكوين بالتناوب أو أي فرصة في البيانات والذكاء الاصطناعي وتطوير البرمجيات.",
+l1:"البريد الإلكتروني",l2:"الهاتف",l3:"الموقع",city:"مراكش، المغرب",foot:"صُنع يدويًا، سطرًا بسطر"}
 };
 
-function oModal(id){
-  const d=MD[id]; if(!d) return;
-  document.getElementById('memoji').textContent=d.emoji;
-  document.getElementById('mtitle').textContent=d.title;
-  document.getElementById('msub').textContent=d.sub;
-  document.getElementById('mtop').style.background=d.color;
-  document.getElementById('mdesc').textContent=d.desc;
-  document.getElementById('mstack').innerHTML=d.stack.map(t=>`<span class="mtag">${t}</span>`).join('');
-  const hll=document.getElementById('mhllabel');
-  const hlc=document.getElementById('mhl');
-  if(d.hl){
-    hll.textContent='Points clés';
-    hlc.innerHTML=d.hl.map(h=>`<div class="mhl"><span class="mhl-dot">✦</span><span class="mhl-txt">${h}</span></div>`).join('');
-  } else { hll.textContent=''; hlc.innerHTML=''; }
-  document.getElementById('moverlay').classList.add('open');
-  document.body.style.overflow='hidden';
+const X={
+fr:{nsk:"compétences",nx:"expériences",ne:"éducation",role:"Étudiante ingénieure en Génie Logiciel · ENSEM, Casablanca",
+skt:"Compé<em>tences</em>",hard:"Hard Skills",soft:"Soft Skills",
+hx:"Expériences <em>professionnelles</em>",xtab:"2025 · Stage",xper:"Août–Sept. 2025",xrole:"Stagiaire — système de maintenance GMAO / CMMS",xmh:"Missions",
+xml:"<li>Développer un système de gestion de maintenance assistée par ordinateur pour les équipements hospitaliers, inspiré du logiciel industriel Coswin.</li><li>Gérer le cycle de vie complet des équipements.</li><li>Planifier les maintenances préventives et correctives, avec tableaux de bord et reporting.</li>",
+xrh:"Responsabilités",xrl:"<li>Frontend, backend et base de données.</li><li>Conception UML / Merise.</li>",
+h2p:"Projets <em>académiques &amp; personnels</em>",
+f1:"<li>Détection multi-objets avec score de confiance</li><li>Questions de comptage, d’existence et de couleur</li><li>Réponse en langage naturel</li>",
+f2:"<li>Architecture RAG complète (indexation + requêtage)</li><li>Réponses fondées sur les documents</li><li>Interface de questions-réponses</li>",
+f4:"<li>100 % des pics de pollution majeurs détectés</li><li>Score factoriel multi-indicateurs</li><li>Visualisation des composantes</li>",
+f5:"<li>Modélisation formelle du trafic et de la sécurité</li><li>Requêtes SPARQL avancées</li><li>Interface d’analyse des données</li>",
+f6:"<li>Authentification sécurisée à 3 niveaux de rôles</li><li>Messagerie interne</li><li>Réservation de repas intégrée</li>",
+he:"Parcours <em>académique</em>",eph:"[Établissement précédent]",epd:"[Diplôme · spécialité · années — à compléter]",e1y:"En cours",
+e1d:"Étudiante ingénieure — Génie Logiciel &amp; Digitalisation. Projets en IA, data et web ; projet de fin d’année en cours sur l’ontologie du trafic routier.",
+lt:'<h3>Chère lectrice, cher lecteur,</h3><p>Je m’appelle Hind. Étudiante en Génie Logiciel et Digitalisation à l’ENSEM de Casablanca, je suis convaincue qu’un programme bien écrit s’apparente à un dessin : il naît d’une intention, exige de la patience et ne révèle sa justesse qu’une fois chaque trait posé.</p><p>Curieuse et rigoureuse, j’aime saisir l’essence des mécanismes avant de bâtir quoi que ce soit. Pour moi, l’informatique dépasse la simple prouesse technique : c’est une façon d’ordonner les idées, de résoudre des problèmes avec justesse et de rendre les outils plus limpides et plus humains pour celles et ceux qui les utilisent au quotidien.</p><p>J’avance avec l’envie constante d’apprendre, d’observer et de créer des choses qui ont du sens.</p><p class="sg">Hind</p>'},
+en:{nsk:"skills",nx:"experience",ne:"education",role:"Software Engineering student · ENSEM, Casablanca",
+skt:"<em>Skills</em>",hard:"Hard Skills",soft:"Soft Skills",
+hx:"Professional <em>Experiences</em>",xtab:"2025 · Internship",xper:"Aug–Sep 2025",xrole:"Intern — CMMS maintenance management system",xmh:"Missions",
+xml:"<li>Built a computer-aided maintenance management system for hospital equipment, inspired by the industrial software Coswin.</li><li>Managed the full equipment life cycle.</li><li>Scheduled preventive and corrective maintenance, with dashboards and reporting.</li>",
+xrh:"Responsibilities",xrl:"<li>Frontend, backend and database.</li><li>UML / Merise design.</li>",
+h2p:"Academic &amp; <em>Personal Projects</em>",
+f1:"<li>Multi-object detection with confidence scores</li><li>Counting, existence and colour questions</li><li>Natural-language answers</li>",
+f2:"<li>Full RAG architecture (indexing + querying)</li><li>Answers grounded in the documents</li><li>Interactive Q&amp;A interface</li>",
+f4:"<li>100% of major pollution peaks detected</li><li>Multi-indicator factor score</li><li>Component visualisations</li>",
+f5:"<li>Formal modelling of traffic and road safety</li><li>Advanced SPARQL queries</li><li>Data analysis interface</li>",
+f6:"<li>Secure login with 3 role levels</li><li>Internal messaging</li><li>Built-in meal booking</li>",
+he:"Academic <em>Journey</em>",eph:"[Previous school]",epd:"[Degree · major · years — to be completed]",e1y:"Ongoing",
+e1d:"Engineering student — Software Engineering &amp; Digitalisation. Projects in AI, data and web; end-of-year project in progress on a road-traffic ontology.",
+lt:'<h3>Dear Reader,</h3><p>My name is Hind. I study Software Engineering and Digitalization at ENSEM in Casablanca, though I have come to believe that writing a program is not merely an act of logic—it is an act of confession, much like drawing on a blank page. It begins with a restless, half-formed intention in the mind, demands a quiet, almost stubborn patience, and reveals its true nature only after every last line has been wrestled into place.</p><p>I am driven by a relentless need to look beneath the surface of things—to understand the hidden architecture of a mechanism before daring to build upon it. To me, software is never just cold machinery or abstract syntax; it is an attempt to bring order to chaos, to make the obscure intelligible, and to craft something genuinely useful for the human beings who rely on it.</p><p>I walk through this discipline as an observer and a seeker, forever questioning, forever refining, searching for meaning in the structure of things.</p><p class="sg">Hind</p>'},
+ar:{nsk:"المهارات",nx:"الخبرات",ne:"التكوين",role:"طالبة مهندسة في هندسة البرمجيات · ENSEM، الدار البيضاء",
+skt:"<em>المهارات</em>",hard:"المهارات التقنية",soft:"المهارات الشخصية",
+hx:"<em>الخبرات</em> المهنية",xtab:"2025 · تدريب",xper:"غشت–شتنبر 2025",xrole:"متدربة — نظام تدبير الصيانة CMMS",xmh:"المهام",
+xml:"<li>تطوير نظام لتدبير الصيانة بمساعدة الحاسوب للتجهيزات الاستشفائية، مستوحى من البرنامج الصناعي Coswin.</li><li>تدبير دورة حياة التجهيزات كاملة.</li><li>برمجة الصيانة الوقائية والعلاجية مع لوحات قيادة وتقارير.</li>",
+xrh:"المسؤوليات",xrl:"<li>الواجهة والخلفية وقاعدة البيانات.</li><li>تصميم UML / Merise.</li>",
+h2p:"<em>مشاريع</em> أكاديمية وشخصية",
+f1:"<li>اكتشاف عدة أشياء مع درجة الثقة</li><li>أسئلة العدّ والوجود واللون</li><li>إجابات بلغة طبيعية</li>",
+f2:"<li>بنية RAG كاملة (فهرسة واستعلام)</li><li>إجابات مستندة إلى الوثائق</li><li>واجهة تفاعلية للأسئلة والأجوبة</li>",
+f4:"<li>كشف 100% من ذروات التلوث الكبرى</li><li>درجة عاملية متعددة المؤشرات</li><li>تصوير بياني للمكونات</li>",
+f5:"<li>نمذجة رسمية لحركة المرور والسلامة الطرقية</li><li>استعلامات SPARQL متقدمة</li><li>واجهة لتحليل البيانات</li>",
+f6:"<li>دخول آمن بثلاثة مستويات من الأدوار</li><li>مراسلة داخلية</li><li>حجز الوجبات ضمن البوابة</li>",
+he:"المسار <em>الأكاديمي</em>",eph:"[المؤسسة السابقة]",epd:"[الشهادة · التخصص · السنوات — يجب إكمالها]",e1y:"مستمر",
+e1d:"طالبة مهندسة في هندسة البرمجيات والرقمنة. مشاريع في الذكاء الاصطناعي والبيانات والويب، ومشروع نهاية السنة قيد الإنجاز حول أنطولوجيا حركة المرور.",
+lt:'<h3>إلى مَن يمرّ بهذه السطور،</h3><p>في عالمٍ يضجّ بالسرعة، اخترتُ أن أكون من أولئك الذين يقفون عند التفاصيل؛ أراقب كيف تتشكل الأشياء من الداخل قبل أن تظهر للعيان. اسمي هند، طالبة مهندسة في هندسة البرمجيات والرقمنة بمدرسة ENSEM بالدار البيضاء، أعيش بين عوالم الأرقام والمنطق، لكنني أنظر إليها بعينٍ تبحث دائماً عن القصة الكامنة خلف كل فكرة.</p><p>لم يستهوني يوماً الاكتفاء بالسطح؛ لطالما شدّتني الأسئلة التي تبدأ بـ «لماذا» و«كيف». أجد متعتي في تفكيك التعقيد، في الإصغاء لما لا يُقال، وفي تحويل الأفكار المبعثرة إلى مسارات واضحة ومفهومة. بالنسبة لي، الهندسة ليست مجرد بناء أنظمة صلبة، بل هي فنّ فهم الحاجة الإنسانية وصياغة حلول تشبهنا في بساطتها وصدقها.</p><p>أكتب، أتأمل، وأمضي في هذا الطريق بهدوء مَن يدرك أن أجمل الأشياء هي تلك التي تُبنى برويّة، وبشغفٍ لا ينطفئ للمعرفة.</p><p class="sg">هند</p>'}
+};
+for(const k in X)Object.assign(T[k],X[k]);
+
+const Y={
+fr:{bio:"Élève-ingénieure à l’ENSEM, où la formation GLD nourrit mon goût du développement, de la résolution de problèmes et des nouvelles technologies. Mais je ne me résume pas à mes études : curieuse et rigoureuse, je mets de la créativité dans chaque solution numérique.",
+idn:"École Nationale Supérieure d’Électricité et de Mécanique",idu:"Université Hassan II de Casablanca",idg:"Génie Logiciel &amp; Digitalisation (GLD)",
+lg1:"Arabe · langue maternelle",lg2:"Français · professionnel",lg3:"Anglais · professionnel",
+sd1:"Analyse les problèmes en profondeur, en comprend les origines et propose des solutions structurées plutôt que des réponses superficielles.",
+sd2:"Sens aigu de l’observation : repère les incohérences, les anomalies et les besoins que les utilisateurs n’expriment pas toujours.",
+sd3:"Curiosité intellectuelle et envie permanente d’apprendre, d’explorer de nouveaux domaines et d’élargir ses connaissances.",
+sd4:"Communique clairement, structure ses idées et rend accessibles les concepts complexes, en arabe, en français et en anglais.",
+sd5:"Prend du recul avant d’agir, analyse les situations avec calme et travaille de manière autonome et responsable.",
+sd6:"Attentive aux besoins des utilisateurs, conçoit des solutions utiles, accessibles et adaptées aux vrais problèmes humains.",
+ytab:"2026 · Stage",yper:"Juil.–Août 2026",yrole:"Stagiaire en Génie Logiciel",
+yml:"<li>Conception et développement de solutions logistiques internes et d’optimisation des flux de données.</li><li>Automatisation des processus métier et intégration de systèmes de gestion (CRM).</li>",
+xrole:"Stagiaire en Génie Logiciel — solution GMAO",
+xml:"<li>Modélisation complète d’un système GMAO multi-sites inspiré de Coswin (UML, PowerAMC).</li><li>Automatisation du cycle des demandes d’intervention (DI) et génération des ordres de travail (OT).</li><li>Inventaire biomédical, historique des pannes et suivi des mouvements de matériel.</li>",
+xrl:"<li>Frontend, backend et base de données ; conception UML / Merise.</li><li>Maintenances préventives et correctives, tableaux de bord et reporting.</li>",
+p1:"Pipeline de question-réponse visuelle (VQA) : YOLOv8 détecte les objets, spaCy analyse la question et cible la requête.",
+f1:"<li>Détection multi-objets avec score de confiance</li><li>Réponses en langage naturel : comptage, existence, couleur</li>",
+p4:"Système d’alerte prédictif basé sur un score factoriel synthétique.",
+f4:"<li>100 % des pics de pollution majeurs identifiés</li><li>Score multi-indicateurs et visualisation des composantes</li>",
+t5:"Ontologie du trafic routier",p5:"Ontologie OWL/SPARQL modélisant les données du trafic et de la sécurité routière.",
+f5:"<li>Interface d’exploitation intégrant SPARQL et NLP</li><li>Interrogation intuitive de la base de connaissances et analyse des données de prévention</li>",
+e0y:"Sept. 2022 – Juil. 2024",e0t:"Classes préparatoires",e0d:"Marrakech · Mathématiques et Physique (MP)",
+e1y:"Sept. 2024 – Présent",e1d:"École Nationale Supérieure d’Électricité et de Mécanique, Université Hassan II de Casablanca. Génie Logiciel &amp; Digitalisation (GLD).",
+city:"Casablanca, Maroc",
+lt:'<h3>Chère lectrice, cher lecteur,</h3><p>Je m’appelle Hind. Mon chemin passe aujourd’hui par l’ENSEM, l’École Nationale Supérieure d’Électricité et de Mécanique de l’Université Hassan II de Casablanca, où le Génie Logiciel et la Digitalisation (GLD) m’apprennent à donner forme aux idées. J’y ai compris qu’un programme bien écrit s’apparente à un dessin : il naît d’une intention, exige de la patience et ne révèle sa justesse qu’une fois chaque trait posé.</p><p>Curieuse et rigoureuse, j’aime saisir l’essence des mécanismes avant de bâtir quoi que ce soit. Pour moi, l’informatique dépasse la simple prouesse technique : c’est une façon d’ordonner les idées, de résoudre des problèmes avec justesse et de rendre les outils plus limpides et plus humains pour celles et ceux qui les utilisent au quotidien. Mes études en sont le terreau, non les frontières : elles donnent des outils à ma curiosité pour les nouvelles technologies, la résolution de problèmes et la conception de solutions numériques.</p><p>J’avance avec l’envie constante d’apprendre, d’observer et de créer des choses qui ont du sens.</p><p class="sg">Hind</p>'},
+en:{bio:"Engineering student at ENSEM, where the GLD programme feeds my taste for development, problem solving and new technologies. But I am more than my studies: curious and rigorous, I bring creativity to every digital solution.",
+idn:"École Nationale Supérieure d’Électricité et de Mécanique",idu:"Hassan II University of Casablanca",idg:"Software Engineering &amp; Digitalization (GLD)",
+lg1:"Arabic · native",lg2:"French · professional",lg3:"English · professional",
+sd1:"Digs into problems to understand their roots and designs structured solutions, rather than settling for surface answers.",
+sd2:"A sharp eye for detail: spots inconsistencies, anomalies and the needs users don’t always voice.",
+sd3:"Intellectual curiosity and a steady drive to learn, explore new fields and keep broadening what she knows.",
+sd4:"Communicates clearly, structures ideas and makes complex concepts accessible, in Arabic, French and English.",
+sd5:"Steps back before acting, reads situations calmly and works autonomously and responsibly.",
+sd6:"Attuned to users’ needs; builds solutions that are useful, accessible and grounded in real human problems.",
+ytab:"2026 · Internship",yper:"Jul–Aug 2026",yrole:"Software Engineering Intern",
+yml:"<li>Designed and developed internal logistics solutions and data-flow optimisation tools.</li><li>Automated business processes and integrated management systems (CRM).</li>",
+xrole:"Software Engineering Intern — CMMS solution",
+xml:"<li>Full modelling of a multi-site CMMS inspired by Coswin (UML, PowerAMC).</li><li>Automated the intervention-request (DI) cycle and work-order (OT) generation.</li><li>Biomedical inventory, fault history and equipment-movement tracking.</li>",
+xrl:"<li>Frontend, backend and database; UML / Merise design.</li><li>Preventive and corrective maintenance, dashboards and reporting.</li>",
+p1:"Visual question-answering (VQA) pipeline: YOLOv8 detects objects, spaCy analyses the question and targets the query.",
+f1:"<li>Multi-object detection with confidence scores</li><li>Natural-language answers: counting, existence, colour</li>",
+p4:"A predictive alert system built on a synthetic factor score.",
+f4:"<li>100% of major pollution peaks identified</li><li>Multi-indicator score and component visualisation</li>",
+t5:"Road Traffic Ontology",p5:"An OWL/SPARQL ontology modelling road traffic and road-safety data.",
+f5:"<li>Exploration interface combining SPARQL and NLP</li><li>Intuitive querying of the knowledge base and analysis of prevention data</li>",
+e0y:"Sep 2022 – Jul 2024",e0t:"Preparatory Classes",e0d:"Marrakech · Mathematics and Physics (MP)",
+e1y:"Sep 2024 – Present",e1d:"École Nationale Supérieure d’Électricité et de Mécanique, Hassan II University of Casablanca. Software Engineering &amp; Digitalization (GLD).",
+city:"Casablanca, Morocco",
+lt:'<h3>Dear Reader,</h3><p>My name is Hind. My path currently runs through ENSEM—the École Nationale Supérieure d’Électricité et de Mécanique at Hassan II University of Casablanca—where Software Engineering and Digitalization (GLD) is teaching me to give ideas a shape. And I have come to believe that writing a program is not merely an act of logic—it is an act of confession, much like drawing on a blank page. It begins with a restless, half-formed intention in the mind, demands a quiet, almost stubborn patience, and reveals its true nature only after every last line has been wrestled into place.</p><p>I am driven by a relentless need to look beneath the surface of things—to understand the hidden architecture of a mechanism before daring to build upon it. To me, software is never just cold machinery or abstract syntax; it is an attempt to bring order to chaos, to make the obscure intelligible, and to craft something genuinely useful for the human beings who rely on it. My studies are the soil, never the boundary: they give my curiosity its tools—for new technologies, for problem solving, for building digital solutions that serve people.</p><p>I walk through this discipline as an observer and a seeker, forever questioning, forever refining, searching for meaning in the structure of things.</p><p class="sg">Hind</p>'},
+ar:{bio:"طالبة مهندسة بمدرسة ENSEM، حيث يغذّي مسلك GLD شغفي بالتطوير وحلّ المشكلات والتقنيات الحديثة. لكنني لستُ دراستي فقط؛ فضولية ودقيقة، وأضع الإبداع في كل حل رقمي.",
+idn:"المدرسة الوطنية العليا للكهرباء والميكانيك",idu:"جامعة الحسن الثاني بالدار البيضاء",idg:"هندسة البرمجيات والرقمنة (GLD)",
+lg1:"العربية · اللغة الأم",lg2:"الفرنسية · مستوى مهني",lg3:"الإنجليزية · مستوى مهني",
+sd1:"تحلّل المشكلات بعمق وتفهم جذورها، وتبني حلولًا منظمة بدل الاكتفاء بالإجابات السطحية.",
+sd2:"حسّ ملاحظة دقيق يكشف التناقضات والأعطال وما لا يصرّح به المستخدمون من حاجات.",
+sd3:"فضول معرفي ورغبة دائمة في التعلّم واستكشاف مجالات جديدة وتوسيع المعرفة.",
+sd4:"تواصل واضح وأفكار مرتبة وقدرة على تبسيط المفاهيم المعقدة، بالعربية والفرنسية والإنجليزية.",
+sd5:"تتريّث قبل أن تتصرف، وتقرأ المواقف بهدوء، وتعمل باستقلالية ومسؤولية.",
+sd6:"إحساس بحاجات المستخدمين، وحلول نافعة وسهلة الاستخدام وقريبة من مشكلات الناس الحقيقية.",
+ytab:"2026 · تدريب",yper:"يوليوز–غشت 2026",yrole:"متدربة في هندسة البرمجيات",
+yml:"<li>تصميم وتطوير حلول لوجستية داخلية وأدوات لتحسين تدفق البيانات.</li><li>أتمتة العمليات المهنية وإدماج أنظمة التدبير (CRM).</li>",
+xrole:"متدربة في هندسة البرمجيات — نظام GMAO",
+xml:"<li>نمذجة كاملة لنظام GMAO متعدد المواقع مستوحى من Coswin (UML وPowerAMC).</li><li>أتمتة دورة طلبات التدخل (DI) وإصدار أوامر العمل (OT).</li><li>جرد التجهيزات الطبية الحيوية وسجل الأعطال وتتبع حركة المعدات.</li>",
+xrl:"<li>الواجهة والخلفية وقاعدة البيانات، وتصميم UML / Merise.</li><li>الصيانة الوقائية والعلاجية ولوحات القيادة والتقارير.</li>",
+p1:"نظام للإجابة عن الأسئلة البصرية (VQA): يكتشف YOLOv8 الأشياء، ويحلل spaCy السؤال ويحدد المطلوب منه.",
+f1:"<li>اكتشاف عدة أشياء مع درجة الثقة</li><li>إجابات بلغة طبيعية: العدّ والوجود واللون</li>",
+p4:"نظام إنذار تنبؤي قائم على درجة عاملية تركيبية.",
+f4:"<li>تحديد 100% من ذروات التلوث الكبرى</li><li>درجة متعددة المؤشرات وتصوير بياني للمكونات</li>",
+t5:"أنطولوجيا حركة المرور",p5:"أنطولوجيا OWL/SPARQL تنمذج بيانات حركة المرور والسلامة الطرقية.",
+f5:"<li>واجهة استغلال تجمع SPARQL ومعالجة اللغة</li><li>استعلام سهل عن قاعدة المعرفة وتحليل بيانات الوقاية</li>",
+e0y:"شتنبر 2022 – يوليوز 2024",e0t:"الأقسام التحضيرية",e0d:"مراكش · الرياضيات والفيزياء (MP)",
+e1y:"شتنبر 2024 – الآن",e1d:"المدرسة الوطنية العليا للكهرباء والميكانيك، جامعة الحسن الثاني بالدار البيضاء. هندسة البرمجيات والرقمنة (GLD).",
+city:"الدار البيضاء، المغرب",
+lt:'<h3>إلى مَن يمرّ بهذه السطور،</h3><p>في عالمٍ يضجّ بالسرعة، اخترتُ أن أكون من أولئك الذين يقفون عند التفاصيل؛ أراقب كيف تتشكل الأشياء من الداخل قبل أن تظهر للعيان. اسمي هند، وأسير اليوم في دروب ENSEM، المدرسة الوطنية العليا للكهرباء والميكانيك التابعة لجامعة الحسن الثاني بالدار البيضاء، حيث يعلّمني مسلك هندسة البرمجيات والرقمنة (GLD) كيف أعيش بين عوالم الأرقام والمنطق، وأنظر إليها بعينٍ تبحث دائماً عن القصة الكامنة خلف كل فكرة.</p><p>لم يستهوني يوماً الاكتفاء بالسطح؛ لطالما شدّتني الأسئلة التي تبدأ بـ «لماذا» و«كيف». أجد متعتي في تفكيك التعقيد، في الإصغاء لما لا يُقال، وفي تحويل الأفكار المبعثرة إلى مسارات واضحة ومفهومة. بالنسبة لي، الهندسة ليست مجرد بناء أنظمة صلبة، بل هي فنّ فهم الحاجة الإنسانية وصياغة حلول تشبهنا في بساطتها وصدقها. دراستي هي التربة لا الحدود؛ منها يأخذ فضولي أدواته: التقنيات الحديثة، وحلّ المشكلات، وتصميم حلول رقمية تخدم الناس.</p><p>أكتب، أتأمل، وأمضي في هذا الطريق بهدوء مَن يدرك أن أجمل الأشياء هي تلك التي تُبنى برويّة، وبشغفٍ لا ينطفئ للمعرفة.</p><p class="sg">هند</p>'}
+};
+for(const k in Y)Object.assign(T[k],Y[k]);
+const Z={
+fr:{s1:"Langages",s2:"Web",s3:"IA &amp; data",s4:"Outils &amp; environnements",s5:"Bases de données",s6:"Modélisation &amp; méthodes"},
+en:{s1:"Languages",s2:"Web",s3:"AI &amp; data",s4:"Tools &amp; environments",s5:"Databases",s6:"Modelling &amp; methods"},
+ar:{s1:"اللغات البرمجية",s2:"الويب",s3:"الذكاء الاصطناعي والبيانات",s4:"الأدوات والبيئات",s5:"قواعد البيانات",s6:"النمذجة والمنهجيات"}
+};
+for(const k in Z)Object.assign(T[k],Z[k]);
+function setLang(l){
+  const d=T[l]||T.fr;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const v=d[e.dataset.i18n];if(v!==undefined)e.innerHTML=v;});
+  document.getElementById('lbody').innerHTML=d.lt;
+  const r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
 }
-function cModal(){ document.getElementById('moverlay').classList.remove('open'); document.body.style.overflow=''; }
-function cModalOut(e){ if(e.target===document.getElementById('moverlay')) cModal(); }
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') cModal(); });
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let init='fr';try{init=localStorage.getItem('lang')||'fr'}catch(e){}
+setLang(T[init]?init:'fr');
+document.documentElement.classList.add('js');
+const ov=document.getElementById('ov'),op=document.getElementById('openLetter'),cx=document.getElementById('cx');
+function openL(){ov.classList.add('o');ov.setAttribute('aria-hidden','false');cx.focus();document.body.style.overflow='hidden'}
+function closeL(){ov.classList.remove('o');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';op.focus()}
+op.addEventListener('click',openL);cx.addEventListener('click',closeL);
+ov.addEventListener('click',e=>{if(e.target===ov)closeL()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('o'))closeL()});
+document.querySelectorAll('.sub').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.sub').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
